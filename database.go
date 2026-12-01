@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 )
-
+//база данных
 type Database struct {
 	Arrays       map[string]*structures.DynamicArray
 	ForwardLists map[string]*structures.ForwardList
@@ -19,7 +19,7 @@ type Database struct {
 	ChainTables  map[string]*structures.ChainHashTable
 	OpenTables   map[string]*structures.OpenHashTable
 }
-
+//созд и иниц новые БД с пусытми словарями
 func NewDatabase() *Database {
 	return &Database{
 		Arrays:       make(map[string]*structures.DynamicArray),
@@ -32,7 +32,7 @@ func NewDatabase() *Database {
 		OpenTables:   make(map[string]*structures.OpenHashTable),
 	}
 }
-
+//разбитрает строковую команду и выполн операции
 func (db *Database) ProcessCommand(command string) {
 	parts := strings.Fields(command)
 	if len(parts) < 2 {
@@ -42,7 +42,7 @@ func (db *Database) ProcessCommand(command string) {
 	cmd, name := parts[0], parts[1]
 
 	switch cmd {
-	case "MPUSHTOEND":
+	case "MPUSHTOEND": //добав элемента в конец динамич мас
 		if len(parts) < 3 {
 			return
 		}
@@ -55,7 +55,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		arr.AddToEnd(parts[2])
 
-	case "FPUSH":
+	case "FPUSH": //добав эл в конец односвяз
 		if len(parts) < 3 {
 			return
 		}
@@ -67,7 +67,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		fl.AddToEnd(parts[2])
 
-	case "LPUSH":
+	case "LPUSH": //добав эл в конец двусвяз
 		if len(parts) < 3 {
 			return
 		}
@@ -79,7 +79,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		dl.AddToEnd(parts[2])
 
-	case "SPUSH":
+	case "SPUSH": //помещение эл на вершину стека
 		if len(parts) < 3 {
 			return
 		}
@@ -91,7 +91,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		st.Push(parts[2])
 
-	case "QPUSH":
+	case "QPUSH": //добав эл в конец очереди
 		if len(parts) < 3 {
 			return
 		}
@@ -103,7 +103,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		q.Enqueue(parts[2])
 
-	case "TINSERT":
+	case "TINSERT": //вставка ключа в авл
 		if len(parts) < 3 {
 			return
 		}
@@ -119,7 +119,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		t.Insert(val)
 
-	case "TDEL":
+	case "TDEL": //удаление ключа
 		if len(parts) < 3 {
 			return
 		}
@@ -130,7 +130,7 @@ func (db *Database) ProcessCommand(command string) {
 			}
 		}
 
-	case "HINSERT":
+	case "HINSERT": //добав ключа
 		if len(parts) < 3 {
 			return
 		}
@@ -142,7 +142,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		ht.Insert(parts[2])
 
-	case "PRINT":
+	case "PRINT": //поиск структуры по имени
 		if a, ok := db.Arrays[name]; ok {
 			a.Print()
 		} else if f, ok := db.ForwardLists[name]; ok {
@@ -165,7 +165,7 @@ func (db *Database) ProcessCommand(command string) {
 		fmt.Println("Неизвестная команда:", cmd)
 	}
 }
-
+//сериализует состояние БД
 func (db *Database) SaveToFile(filename string) error {
 	data, err := json.MarshalIndent(db, "", "  ")
 	if err != nil {
@@ -173,7 +173,6 @@ func (db *Database) SaveToFile(filename string) error {
 	}
 	return os.WriteFile(filename, data, 0644)
 }
-
 func (db *Database) LoadFromFile(filename string) {
 	data, err := os.ReadFile(filename)
 	if err != nil {
@@ -181,6 +180,7 @@ func (db *Database) LoadFromFile(filename string) {
 		return
 	}
 	_ = json.Unmarshal(data, db)
+	//восстановл указателей
 	for _, dl := range db.DoubleLists {
 		var prev *structures.DNode
 		for curr := dl.Head; curr != nil; curr = curr.Next {

@@ -1,44 +1,44 @@
 package structures
 
 import "fmt"
-
+//узел сбалансирированного авл-дерева
 type TNode struct {
 	Key    int
 	Height int
 	Left   *TNode
 	Right  *TNode
 }
-
+//авл дерево представлят самосбалансирующиеся двоичное дерево поиска
 type AVLTree struct {
 	Name string
 	Root *TNode
 }
-
+//создает и возвр указат на новое авл-дерево
 func NewAVLTree() *AVLTree {
 	return &AVLTree{}
 }
-
+//возвр высоту узла 
 func getHeight(n *TNode) int {
 	if n == nil {
 		return 0
 	}
 	return n.Height
 }
-
+//возвр макс из двух чисел
 func maxInt(a, b int) int {
 	if a > b {
 		return a
 	}
 	return b
 }
-
+//вычисляет фактор баланса узла
 func getBalance(n *TNode) int {
 	if n == nil {
 		return 0
 	}
 	return getHeight(n.Left) - getHeight(n.Right)
 }
-
+//малый поворот вокруг узла (у)
 func rightRotate(y *TNode) *TNode {
 	x := y.Left
 	T2 := x.Right
@@ -50,6 +50,7 @@ func rightRotate(y *TNode) *TNode {
 	x.Height = maxInt(getHeight(x.Left), getHeight(x.Right)) + 1
 	return x
 }
+//левы поворот(Х)
 
 func leftRotate(x *TNode) *TNode {
 	y := x.Right
@@ -62,11 +63,11 @@ func leftRotate(x *TNode) *TNode {
 	y.Height = maxInt(getHeight(y.Left), getHeight(y.Right)) + 1
 	return y
 }
-
+//добав новый ключ
 func (t *AVLTree) Insert(key int) {
 	t.Root = insertNode(t.Root, key)
 }
-
+//рекурсивно вставляет ключ
 func insertNode(node *TNode, key int) *TNode {
 	if node == nil {
 		return &TNode{Key: key, Height: 1}
@@ -78,7 +79,7 @@ func insertNode(node *TNode, key int) *TNode {
 	} else {
 		return node
 	}
-
+//пересчет высоты
 	node.Height = 1 + maxInt(getHeight(node.Left), getHeight(node.Right))
 	balance := getBalance(node)
 
@@ -102,7 +103,7 @@ func insertNode(node *TNode, key int) *TNode {
 	}
 	return node
 }
-
+//наход мин узел с ключом 
 func minValueNode(node *TNode) *TNode {
 	curr := node
 	for curr != nil && curr.Left != nil {
@@ -110,13 +111,13 @@ func minValueNode(node *TNode) *TNode {
 	}
 	return curr
 }
-
+//удаляет  ключ
 func (t *AVLTree) Remove(key int) bool {
 	var removed bool
 	t.Root = removeNode(t.Root, key, &removed)
 	return removed
 }
-
+//рекурсивно удаляет
 func removeNode(node *TNode, key int, removed *bool) *TNode {
 	if node == nil {
 		return nil
@@ -145,7 +146,7 @@ func removeNode(node *TNode, key int, removed *bool) *TNode {
 			node.Right = removeNode(node.Right, temp.Key, &dummy)
 		}
 	}
-
+//пересчет высоты 
 	node.Height = 1 + maxInt(getHeight(node.Left), getHeight(node.Right))
 	balance := getBalance(node)
 
@@ -165,7 +166,7 @@ func removeNode(node *TNode, key int, removed *bool) *TNode {
 	}
 	return node
 }
-
+//проверка наличия ключа
 func (t *AVLTree) Search(key int) bool {
 	curr := t.Root
 	for curr != nil {

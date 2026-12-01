@@ -7,14 +7,15 @@ type Queue struct {
 	Front *Node
 	Rear  *Node
 }
-
+//созд и возвр указатель на новую пусутю очередь
 func NewQueue() *Queue {
 	return &Queue{}
 }
-
+//добав новый элемент в конец
 func (q *Queue) Enqueue(data string) {
 	newNode := &Node{Key: data}
 	if q.Rear == nil {
+	//если очередь пуста, новыйэл становит началом и концом
 		q.Front = newNode
 		q.Rear = newNode
 		return
@@ -23,6 +24,8 @@ func (q *Queue) Enqueue(data string) {
 	q.Rear = newNode
 }
 
+ //dequeue    извлек и возвр 1 эл
+ //возвр ошибку если очередь пуста
 func (q *Queue) Dequeue() (string, error) {
 	if q.Front == nil {
 		return "", fmt.Errorf("извлечение из пустой очереди")
@@ -35,6 +38,7 @@ func (q *Queue) Dequeue() (string, error) {
 	return val, nil
 }
 
+//возвр занчение первого элемена 
 func (q *Queue) Peek() (string, error) {
 	if q.Front == nil {
 		return "", fmt.Errorf("очередь пуста")

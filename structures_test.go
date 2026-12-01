@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"testing"
 )
-
+//проверка добав вставка 
 func TestDynamicArray(t *testing.T) {
 	arr := structures.NewDynamicArray(2)
 	arr.Name = "m1"
@@ -27,6 +27,7 @@ func TestDynamicArray(t *testing.T) {
 		t.Fatal(err)
 	}
 	arr.Print()
+	//проверка обработки ошибочных индексов
 
 	if _, err := arr.GetElement(-1); err == nil {
 		t.Fatal("ожидалась ошибка выхода за границы")
@@ -41,8 +42,9 @@ func TestDynamicArray(t *testing.T) {
 		t.Fatal("ожидалась ошибка выхода за границы")
 	}
 }
-
+//операции для односвяз двусвяз стека очереди
 func TestListsStackQueue(t *testing.T) {
+	//односвяз
 	fl := structures.NewForwardList()
 	fl.Name = "f1"
 	fl.DeleteHead()
@@ -63,7 +65,7 @@ func TestListsStackQueue(t *testing.T) {
 	fl.DeleteTail()
 	fl.AddToEnd("only")
 	fl.DeleteTail()
-
+	//двусвяз
 	dl := structures.NewDoubleList()
 	dl.Name = "d1"
 	dl.DeleteHead()
@@ -80,7 +82,7 @@ func TestListsStackQueue(t *testing.T) {
 	}
 	dl.AddToEnd("only")
 	dl.DeleteTail()
-
+//стек
 	st := structures.NewStack()
 	st.Name = "s1"
 	if _, err := st.Pop(); err == nil {
@@ -98,7 +100,7 @@ func TestListsStackQueue(t *testing.T) {
 	if v, _ := st.Pop(); v != "2" {
 		t.Fatal("ошибка Pop")
 	}
-
+//очередь
 	q := structures.NewQueue()
 	q.Name = "q1"
 	if _, err := q.Dequeue(); err == nil {
@@ -117,7 +119,7 @@ func TestListsStackQueue(t *testing.T) {
 		t.Fatal("ошибка Dequeue")
 	}
 }
-
+//проверка
 func TestAVLTreeAndHashTables(t *testing.T) {
 	tree := structures.NewAVLTree()
 	tree.Name = "t1"
@@ -165,7 +167,7 @@ func TestAVLTreeAndHashTables(t *testing.T) {
 		t.Fatal("ошибка удаления в OpenHashTable")
 	}
 }
-
+//проевка сохр восст
 func TestDatabaseCLI(t *testing.T) {
 	db := NewDatabase()
 	db.ProcessCommand("MPUSHTOEND arr1 v1")
@@ -190,7 +192,7 @@ func TestDatabaseCLI(t *testing.T) {
 	db2.LoadFromFile(tmpFile)
 	db2.ProcessCommand("PRINT dl1")
 }
-
+//замеряет скорость добав эл водносвяз
 func BenchmarkForwardListAdd(b *testing.B) {
 	for n := 0; n < b.N; n++ {
 		fl := structures.NewForwardList()
@@ -199,7 +201,7 @@ func BenchmarkForwardListAdd(b *testing.B) {
 		}
 	}
 }
-
+//в двусвяз
 func BenchmarkDoubleListAdd(b *testing.B) {
 	for n := 0; n < b.N; n++ {
 		dl := structures.NewDoubleList()
@@ -259,7 +261,7 @@ func BenchmarkHashTableInsert(b *testing.B) {
 		}
 	}
 }
-
+//серилизация и деисриализация проверка
 func TestSerializationJSONAndBinary(t *testing.T) {
 	arr := structures.NewDynamicArray(2)
 	arr.Name = "arr_ser"
