@@ -3,32 +3,33 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"lr3_go/structures"
 	"os"
 	"strconv"
 	"strings"
 )
 
 type Database struct {
-	Arrays       map[string]*DynamicArray
-	ForwardLists map[string]*ForwardList
-	DoubleLists  map[string]*DoubleList
-	Stacks       map[string]*Stack
-	Queues       map[string]*Queue
-	Trees        map[string]*AVLTree
-	ChainTables  map[string]*ChainHashTable
-	OpenTables   map[string]*OpenHashTable
+	Arrays       map[string]*structures.DynamicArray
+	ForwardLists map[string]*structures.ForwardList
+	DoubleLists  map[string]*structures.DoubleList
+	Stacks       map[string]*structures.Stack
+	Queues       map[string]*structures.Queue
+	Trees        map[string]*structures.AVLTree
+	ChainTables  map[string]*structures.ChainHashTable
+	OpenTables   map[string]*structures.OpenHashTable
 }
 
 func NewDatabase() *Database {
 	return &Database{
-		Arrays:       make(map[string]*DynamicArray),
-		ForwardLists: make(map[string]*ForwardList),
-		DoubleLists:  make(map[string]*DoubleList),
-		Stacks:       make(map[string]*Stack),
-		Queues:       make(map[string]*Queue),
-		Trees:        make(map[string]*AVLTree),
-		ChainTables:  make(map[string]*ChainHashTable),
-		OpenTables:   make(map[string]*OpenHashTable),
+		Arrays:       make(map[string]*structures.DynamicArray),
+		ForwardLists: make(map[string]*structures.ForwardList),
+		DoubleLists:  make(map[string]*structures.DoubleList),
+		Stacks:       make(map[string]*structures.Stack),
+		Queues:       make(map[string]*structures.Queue),
+		Trees:        make(map[string]*structures.AVLTree),
+		ChainTables:  make(map[string]*structures.ChainHashTable),
+		OpenTables:   make(map[string]*structures.OpenHashTable),
 	}
 }
 
@@ -47,7 +48,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		arr, ok := db.Arrays[name]
 		if !ok {
-			arr = NewDynamicArray(10)
+			arr = structures.NewDynamicArray(10)
 			arr.Name = name
 			db.Arrays[name] = arr
 			fmt.Println("Создан новый массив:", name)
@@ -60,7 +61,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		fl, ok := db.ForwardLists[name]
 		if !ok {
-			fl = NewForwardList()
+			fl = structures.NewForwardList()
 			fl.Name = name
 			db.ForwardLists[name] = fl
 		}
@@ -72,7 +73,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		dl, ok := db.DoubleLists[name]
 		if !ok {
-			dl = NewDoubleList()
+			dl = structures.NewDoubleList()
 			dl.Name = name
 			db.DoubleLists[name] = dl
 		}
@@ -84,7 +85,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		st, ok := db.Stacks[name]
 		if !ok {
-			st = NewStack()
+			st = structures.NewStack()
 			st.Name = name
 			db.Stacks[name] = st
 		}
@@ -96,7 +97,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		q, ok := db.Queues[name]
 		if !ok {
-			q = NewQueue()
+			q = structures.NewQueue()
 			q.Name = name
 			db.Queues[name] = q
 		}
@@ -112,7 +113,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		t, ok := db.Trees[name]
 		if !ok {
-			t = NewAVLTree()
+			t = structures.NewAVLTree()
 			t.Name = name
 			db.Trees[name] = t
 		}
@@ -135,7 +136,7 @@ func (db *Database) ProcessCommand(command string) {
 		}
 		ht, ok := db.ChainTables[name]
 		if !ok {
-			ht = NewChainHashTable(10)
+			ht = structures.NewChainHashTable(10)
 			ht.Name = name
 			db.ChainTables[name] = ht
 		}
@@ -180,9 +181,8 @@ func (db *Database) LoadFromFile(filename string) {
 		return
 	}
 	_ = json.Unmarshal(data, db)
-	// Восстановление связей Prev для двусвязного списка после JSON-загрузки
 	for _, dl := range db.DoubleLists {
-		var prev *DNode
+		var prev *structures.DNode
 		for curr := dl.Head; curr != nil; curr = curr.Next {
 			curr.Prev = prev
 			prev = curr

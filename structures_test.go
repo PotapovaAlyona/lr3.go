@@ -1,17 +1,18 @@
 package main
 
 import (
+	"lr3_go/structures"
 	"os"
 	"strconv"
 	"testing"
 )
 
 func TestDynamicArray(t *testing.T) {
-	arr := NewDynamicArray(2)
+	arr := structures.NewDynamicArray(2)
 	arr.Name = "m1"
 	arr.AddToEnd("apple")
 	arr.AddToEnd("banana")
-	arr.AddToEnd("cherry") // вызов resizeIfNeeded
+	arr.AddToEnd("cherry")
 
 	if v, err := arr.GetElement(1); err != nil || v != "banana" {
 		t.Fatalf("ожидалось banana, получено %s", v)
@@ -27,7 +28,6 @@ func TestDynamicArray(t *testing.T) {
 	}
 	arr.Print()
 
-	// Проверка граничных ошибок
 	if _, err := arr.GetElement(-1); err == nil {
 		t.Fatal("ожидалась ошибка выхода за границы")
 	}
@@ -43,8 +43,7 @@ func TestDynamicArray(t *testing.T) {
 }
 
 func TestListsStackQueue(t *testing.T) {
-	// ForwardList
-	fl := NewForwardList()
+	fl := structures.NewForwardList()
 	fl.Name = "f1"
 	fl.DeleteHead()
 	fl.DeleteTail()
@@ -65,8 +64,7 @@ func TestListsStackQueue(t *testing.T) {
 	fl.AddToEnd("only")
 	fl.DeleteTail()
 
-	// DoubleList
-	dl := NewDoubleList()
+	dl := structures.NewDoubleList()
 	dl.Name = "d1"
 	dl.DeleteHead()
 	dl.DeleteTail()
@@ -83,8 +81,7 @@ func TestListsStackQueue(t *testing.T) {
 	dl.AddToEnd("only")
 	dl.DeleteTail()
 
-	// Stack
-	st := NewStack()
+	st := structures.NewStack()
 	st.Name = "s1"
 	if _, err := st.Pop(); err == nil {
 		t.Fatal("ожидалась ошибка пустого стека")
@@ -102,8 +99,7 @@ func TestListsStackQueue(t *testing.T) {
 		t.Fatal("ошибка Pop")
 	}
 
-	// Queue
-	q := NewQueue()
+	q := structures.NewQueue()
 	q.Name = "q1"
 	if _, err := q.Dequeue(); err == nil {
 		t.Fatal("ожидалась ошибка пустой очереди")
@@ -123,8 +119,7 @@ func TestListsStackQueue(t *testing.T) {
 }
 
 func TestAVLTreeAndHashTables(t *testing.T) {
-	// AVLTree (все повороты, поиск и удаление)
-	tree := NewAVLTree()
+	tree := structures.NewAVLTree()
 	tree.Name = "t1"
 	tree.Print()
 	if tree.Remove(10) {
@@ -134,7 +129,7 @@ func TestAVLTreeAndHashTables(t *testing.T) {
 	for _, k := range []int{30, 20, 10, 40, 50, 25, 35, 5, 15, 45, 55} {
 		tree.Insert(k)
 	}
-	tree.Insert(30) // дубликат
+	tree.Insert(30)
 	tree.Print()
 
 	if !tree.Search(25) || tree.Search(999) {
@@ -144,8 +139,7 @@ func TestAVLTreeAndHashTables(t *testing.T) {
 		t.Fatal("ошибка удаления в АВЛ-дереве")
 	}
 
-	// ChainHashTable
-	cht := NewChainHashTable(4)
+	cht := structures.NewChainHashTable(4)
 	cht.Name = "cht1"
 	cht.Insert("apple")
 	cht.Insert("banana")
@@ -158,8 +152,7 @@ func TestAVLTreeAndHashTables(t *testing.T) {
 		t.Fatal("ошибка удаления в ChainHashTable")
 	}
 
-	// OpenHashTable
-	oht := NewOpenHashTable(4)
+	oht := structures.NewOpenHashTable(4)
 	oht.Name = "oht1"
 	oht.Insert("k1")
 	oht.Insert("k2")
@@ -198,11 +191,9 @@ func TestDatabaseCLI(t *testing.T) {
 	db2.ProcessCommand("PRINT dl1")
 }
 
-// --- Бенчмарки Go ---
-
 func BenchmarkForwardListAdd(b *testing.B) {
 	for n := 0; n < b.N; n++ {
-		fl := NewForwardList()
+		fl := structures.NewForwardList()
 		for i := 0; i < 1500; i++ {
 			fl.AddToEnd("val_" + strconv.Itoa(i))
 		}
@@ -211,7 +202,7 @@ func BenchmarkForwardListAdd(b *testing.B) {
 
 func BenchmarkDoubleListAdd(b *testing.B) {
 	for n := 0; n < b.N; n++ {
-		dl := NewDoubleList()
+		dl := structures.NewDoubleList()
 		for i := 0; i < 1500; i++ {
 			dl.AddToEnd("val_" + strconv.Itoa(i))
 		}
@@ -220,7 +211,7 @@ func BenchmarkDoubleListAdd(b *testing.B) {
 
 func BenchmarkStackPushPop(b *testing.B) {
 	for n := 0; n < b.N; n++ {
-		st := NewStack()
+		st := structures.NewStack()
 		for i := 0; i < 3750; i++ {
 			st.Push("val")
 		}
@@ -232,7 +223,7 @@ func BenchmarkStackPushPop(b *testing.B) {
 
 func BenchmarkQueueEnqueueDequeue(b *testing.B) {
 	for n := 0; n < b.N; n++ {
-		q := NewQueue()
+		q := structures.NewQueue()
 		for i := 0; i < 3750; i++ {
 			q.Enqueue("val")
 		}
@@ -244,7 +235,7 @@ func BenchmarkQueueEnqueueDequeue(b *testing.B) {
 
 func BenchmarkAVLTreeInsert(b *testing.B) {
 	for n := 0; n < b.N; n++ {
-		tree := NewAVLTree()
+		tree := structures.NewAVLTree()
 		for i := 0; i < 1500; i++ {
 			tree.Insert(i)
 		}
@@ -253,7 +244,7 @@ func BenchmarkAVLTreeInsert(b *testing.B) {
 
 func BenchmarkDynamicArrayAdd(b *testing.B) {
 	for n := 0; n < b.N; n++ {
-		arr := NewDynamicArray(10)
+		arr := structures.NewDynamicArray(10)
 		for i := 0; i < 2500; i++ {
 			arr.AddToEnd("val_" + strconv.Itoa(i))
 		}
@@ -262,7 +253,7 @@ func BenchmarkDynamicArrayAdd(b *testing.B) {
 
 func BenchmarkHashTableInsert(b *testing.B) {
 	for n := 0; n < b.N; n++ {
-		ht := NewChainHashTable(500)
+		ht := structures.NewChainHashTable(500)
 		for i := 0; i < 1500; i++ {
 			ht.Insert("key_" + strconv.Itoa(i))
 		}
@@ -270,18 +261,17 @@ func BenchmarkHashTableInsert(b *testing.B) {
 }
 
 func TestSerializationJSONAndBinary(t *testing.T) {
-	arr := NewDynamicArray(2)
+	arr := structures.NewDynamicArray(2)
 	arr.Name = "arr_ser"
 	arr.AddToEnd("alpha")
 	arr.AddToEnd("beta")
 
-	// Текстовый формат (JSON)
 	if err := SaveJSON(arr, "arr_go.json"); err != nil {
 		t.Fatal(err)
 	}
 	defer os.Remove("arr_go.json")
 
-	var arrJSON DynamicArray
+	var arrJSON structures.DynamicArray
 	if err := LoadJSON(&arrJSON, "arr_go.json"); err != nil {
 		t.Fatal(err)
 	}
@@ -289,13 +279,12 @@ func TestSerializationJSONAndBinary(t *testing.T) {
 		t.Fatalf("ошибка десериализации JSON: %+v", arrJSON)
 	}
 
-	// Бинарный формат (Gob)
 	if err := SaveBinary(arr, "arr_go.bin"); err != nil {
 		t.Fatal(err)
 	}
 	defer os.Remove("arr_go.bin")
 
-	var arrBin DynamicArray
+	var arrBin structures.DynamicArray
 	if err := LoadBinary(&arrBin, "arr_go.bin"); err != nil {
 		t.Fatal(err)
 	}
